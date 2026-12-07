@@ -450,11 +450,11 @@ WA_SVG = ('<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1
 def header(prefix):
     return f"""<header class="nav" id="nav">
   <div class="nav-inner">
-    <a href="{prefix}index.html" class="logo" aria-label="Windfall home"><img class="logo-mark" src="{prefix}assets/logo/mark.svg" alt="" width="32" height="32"><span>Wind<i>fall</i></span></a>
+    <a href="{prefix}" class="logo" aria-label="Windfall home"><img class="logo-mark" src="{prefix}assets/logo/mark.svg" alt="" width="32" height="32"><span>Wind<i>fall</i></span></a>
     <ul class="nav-links">
-      <li><a href="{prefix}index.html#services">Services</a></li>
-      <li><a href="{prefix}index.html#work">Work</a></li>
-      <li><a href="{prefix}index.html#process">Process</a></li>
+      <li><a href="{prefix}#services">Services</a></li>
+      <li><a href="{prefix}#work">Work</a></li>
+      <li><a href="{prefix}#process">Process</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <a href="#contact" class="btn btn-primary">Get a free audit</a>
@@ -467,16 +467,16 @@ def header(prefix):
 
 def footer(prefix, in_services):
     links = "".join(
-        f'<li><a href="{"" if in_services else "services/"}{s["slug"]}.html">{E(s["name"])}</a></li>' for s in SERVICES)
+        f'<li><a href="{"" if in_services else "services/"}{s["slug"]}">{E(s["name"])}</a></li>' for s in SERVICES)
     return f"""<footer>
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="{prefix}index.html" class="logo"><img class="logo-mark" src="{prefix}assets/logo/mark.svg" alt="" width="32" height="32"><span>Wind<i>fall</i></span></a>
+        <a href="{prefix}" class="logo"><img class="logo-mark" src="{prefix}assets/logo/mark.svg" alt="" width="32" height="32"><span>Wind<i>fall</i></span></a>
         <p style="color:var(--ink-70);margin-top:16px;max-width:340px;font-size:16px">Websites, SEO and automation for businesses that want more customers, not more busywork.</p>
       </div>
       <div><h4>Services</h4><ul>{links}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="{prefix}index.html#process">Process</a></li><li><a href="{prefix}index.html#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:harsh.dubey04011@gmail.com">Email us</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="{prefix}#process">Process</a></li><li><a href="{prefix}#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:harsh.dubey04011@gmail.com">Email us</a></li></ul></div>
     </div>
     <div class="foot-big">Wind<em>fall.</em></div>
     <div class="foot-base"><span>© <span id="yr">2026</span> Windfall. All rights reserved.</span><span>Made with care.</span></div>
@@ -538,7 +538,7 @@ def head(title, desc, url, prefix, extra=""):
 
 
 def service_page(s):
-    url = f"{SITE}/services/{s['slug']}.html"
+    url = f"{SITE}/services/{s['slug']}"
     p = "../"
     schema = [
         {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "serviceType": s["eyebrow"],
@@ -565,7 +565,7 @@ def service_page(s):
         f"<details{' open' if i == 0 else ''}><summary>{E(q)}</summary><p>{E(a)}</p></details>"
         for i, (q, a) in enumerate(s["faqs"]))
     related = "".join(
-        f'<a href="{r}.html">{E(BY_SLUG[r]["name"])}<span aria-hidden="true">→</span></a>' for r in s["related"])
+        f'<a href="{r}">{E(BY_SLUG[r]["name"])}<span aria-hidden="true">→</span></a>' for r in s["related"])
     ot, od = s["outcome"]
 
     return f"""{head(s["title"], s["desc"], url, p, ld)}
@@ -577,7 +577,7 @@ def service_page(s):
 
 <section class="sp-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}index.html">Home</a><span>/</span><a href="{p}index.html#services">Services</a><span>/</span><span aria-current="page">{E(s["name"])}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}">Home</a><span>/</span><a href="{p}#services">Services</a><span>/</span><span aria-current="page">{E(s["name"])}</span></nav>
     <div class="sp-icon"><svg viewBox="0 0 24 24">{ICONS[s["icon"]]}</svg></div>
     <p class="eyebrow">{E(s["eyebrow"])}</p>
     <h1>{s["h1"]}</h1>
@@ -667,7 +667,7 @@ def service_page(s):
 
 
 def sitemap():
-    urls = [SITE + "/"] + [f"{SITE}/services/{s['slug']}.html" for s in SERVICES]
+    urls = [SITE + "/"] + [f"{SITE}/services/{s['slug']}" for s in SERVICES]
     body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
