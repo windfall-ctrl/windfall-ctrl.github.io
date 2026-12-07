@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://windfall-ctrl.github.io/sitemap.xml
