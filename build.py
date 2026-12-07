@@ -453,7 +453,7 @@ def header(prefix):
     <a href="{prefix}index.html" class="logo" aria-label="Windfall home"><img class="logo-mark" src="{prefix}assets/logo/mark.svg" alt="" width="32" height="32"><span>Wind<i>fall</i></span></a>
     <ul class="nav-links">
       <li><a href="{prefix}index.html#services">Services</a></li>
-      <li><a href="{prefix}index.html#industries">Industries</a></li>
+      <li><a href="{prefix}index.html#work">Work</a></li>
       <li><a href="{prefix}index.html#process">Process</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
