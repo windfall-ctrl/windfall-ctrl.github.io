@@ -13,6 +13,12 @@ document.querySelectorAll('.js-wa').forEach(a => {
   a.href = waUrl(DEFAULT_MSG); a.target = "_blank"; a.rel = "noopener";
 });
 
+// pricing buttons: open WhatsApp with the chosen plan
+document.querySelectorAll('.js-wa-plan').forEach(a => {
+  a.href = waUrl(`Hi Windfall, I'm interested in your ${a.dataset.plan}. Can we talk?`);
+  a.target = "_blank"; a.rel = "noopener";
+});
+
 const form = document.getElementById('leadForm');
 if (form) {
   if (pageService) {

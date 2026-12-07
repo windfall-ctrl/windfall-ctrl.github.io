@@ -454,7 +454,7 @@ def header(prefix):
     <ul class="nav-links">
       <li><a href="{prefix}#services">Services</a></li>
       <li><a href="{prefix}#work">Work</a></li>
-      <li><a href="{prefix}#process">Process</a></li>
+      <li><a href="{prefix}pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <a href="#contact" class="btn btn-primary">Get a free audit</a>
@@ -476,7 +476,7 @@ def footer(prefix, in_services):
         <p style="color:var(--ink-70);margin-top:16px;max-width:340px;font-size:16px">Websites, SEO and automation for businesses that want more customers, not more busywork.</p>
       </div>
       <div><h4>Services</h4><ul>{links}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="{prefix}#process">Process</a></li><li><a href="{prefix}#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:harsh.dubey04011@gmail.com">Email us</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="{prefix}pricing">Pricing</a></li><li><a href="{prefix}#work">Work</a></li><li><a href="{prefix}#process">Process</a></li><li><a href="{prefix}#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:harsh.dubey04011@gmail.com">Email us</a></li></ul></div>
     </div>
     <div class="foot-big">Wind<em>fall.</em></div>
     <div class="foot-base"><span>© <span id="yr">2026</span> Windfall. All rights reserved.</span><span>Made with care.</span></div>
@@ -666,8 +666,179 @@ def service_page(s):
 """
 
 
+# ---------------------------------------------------------------- pricing
+# Edit prices here, then run `python build.py`.
+WEBSITE_PLANS = [
+    {
+        "name": "Starter", "price": "$55", "unit": "one-time", "for": "For new businesses that need a professional presence fast.",
+        "time": "Live in about 7 days", "cta": "Starter website",
+        "features": ["Up to 5 pages", "Mobile-friendly design", "WhatsApp chat button & contact form",
+                     "Basic SEO setup (titles, sitemap)", "Google Business Profile setup", "1 month of free support"],
+    },
+    {
+        "name": "Business", "price": "$125", "unit": "one-time", "for": "For growing businesses that want a site that brings in leads.",
+        "time": "Live in 2–3 weeks", "popular": True, "cta": "Business website",
+        "features": ["Up to 12 pages, custom design", "Easy dashboard to edit content yourself", "On-page SEO for every page",
+                     "Speed optimisation", "Blog & lead-capture forms", "Google Analytics & Search Console", "3 months of free support"],
+    },
+    {
+        "name": "E-commerce", "price": "$210", "unit": "one-time", "for": "For brands ready to sell online on Shopify or WooCommerce.",
+        "time": "Live in 3–4 weeks", "cta": "E-commerce store",
+        "features": ["Custom store design", "Up to 50 products uploaded", "UPI, cards & cash on delivery",
+                     "Shipping & courier setup", "WhatsApp order updates", "Product SEO & schema", "Admin training + 3 months support"],
+    },
+]
+
+GROWTH_PLANS = [
+    ("Local SEO", "$55", "/month", "Rank on Google Maps and 'near me' searches.",
+     ["Google Business Profile management", "Weekly profile posts", "Review growth system", "Local citations", "Monthly report"], "local-seo"),
+    ("SEO", "$75", "/month", "Climb Google for the searches that bring buyers.",
+     ["Keyword strategy", "Technical & on-page fixes", "2 SEO blog posts a month", "Link building", "Monthly report & call"], "seo"),
+    ("Website care", "$25", "/month", "Updates, backups and fixes, handled for you.",
+     ["Software & plugin updates", "Weekly backups", "Security & uptime monitoring", "Up to 1 hour of changes", "Monthly health report"], "website-maintenance"),
+]
+
+OTHER_PRICES = [
+    ("WhatsApp automation", "from $155", "setup", "Business API, auto-replies, order updates & broadcasts. Meta's per-message charges are extra.", "whatsapp-automation"),
+    ("AI chatbot", "from $210", "setup", "Trained on your business, for website, WhatsApp & Instagram.", "ai-chatbots"),
+    ("Lead generation", "from $105", "/month", "Landing page, ads management and follow-ups. Ad spend is paid directly to Google or Meta.", "lead-generation"),
+    ("UI design", "from $155", "project", "Website or app screens in Figma with a clickable prototype.", "ui-design"),
+    ("App development", "from $1,575", "project", "Android & iOS app from one codebase, MVP scope.", "app-development"),
+    ("Content writing", "from $10", "per blog", "1,000-word SEO blog post. Website copy quoted per page.", "content-writing"),
+]
+
+PRICING_FAQS = [
+    ("Are these prices final?", "They're starting prices for the scope listed. After a short call we send a fixed quote in writing, so you know the exact cost before we begin."),
+    ("Do prices include domain and hosting?", "Not by default. A domain costs roughly $10–15 a year and hosting depends on the platform. We help you buy them in your own name, so you always own them."),
+    ("How do payments work?", "For one-time projects: 50% to start and 50% before launch. Monthly plans are billed at the start of each month, and you can cancel with 30 days' notice."),
+    ("Which currency do you charge in?", "All prices are in US dollars (USD) and exclude any applicable taxes. Clients in India can pay the equivalent in rupees at the day's exchange rate."),
+    ("Can I combine services?", "Yes, and most clients do. Ask about a bundle, for example a Business website plus Local SEO, and we'll put together a combined quote."),
+    ("What if I need something not listed?", "Tell us what you need. We'll scope it and send a quote, or point you to someone better suited if it's outside what we do."),
+]
+
+CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>'
+
+
+def pricing_page():
+    url = f"{SITE}/pricing"
+    p = "./"
+    title = "Pricing | Website, SEO & Automation Packages | Windfall"
+    desc = "Clear starting prices in US dollars: websites from $55, e-commerce stores from $210, SEO from $75/month, plus WhatsApp automation and AI chatbots. Fixed quotes, no hidden extras."
+
+    def plan_card(pl):
+        feats = "".join(f"<li>{CHECK}<span>{E(f)}</span></li>" for f in pl["features"])
+        pop = pl.get("popular")
+        return f"""<div class="plan{' plan--pop' if pop else ''} reveal">
+  {'<span class="plan-flag">Most popular</span>' if pop else ''}
+  <h3>{E(pl["name"])}</h3>
+  <p class="plan-for">{E(pl["for"])}</p>
+  <div class="plan-price"><small>from</small><b>{E(pl["price"])}</b><span>{E(pl["unit"])}</span></div>
+  <p class="plan-time">{E(pl["time"])}</p>
+  <a href="#" class="btn {'btn-primary' if pop else 'btn-ghost'} js-wa-plan" data-plan="{E(pl["cta"])} ({E(pl["price"])})">Get started</a>
+  <ul class="plan-feats">{feats}</ul>
+</div>"""
+
+    plans = "".join(plan_card(pl) for pl in WEBSITE_PLANS)
+    growth = "".join(f"""<div class="gplan reveal">
+  <div class="gplan-top"><h3>{E(n)}</h3><div class="plan-price"><small>from</small><b>{E(pr)}</b><span>{E(u)}</span></div></div>
+  <p class="plan-for">{E(d)}</p>
+  <ul class="plan-feats">{''.join(f'<li>{CHECK}<span>{E(f)}</span></li>' for f in fs)}</ul>
+  <div class="gplan-foot"><a href="#" class="btn btn-ghost js-wa-plan" data-plan="{E(n)} plan ({E(pr)}{E(u)})">Get started</a><a class="work-link" href="services/{slug}">Details →</a></div>
+</div>""" for n, pr, u, d, fs, slug in GROWTH_PLANS)
+    others = "".join(f"""<a class="orow reveal" href="services/{slug}">
+  <div><h3>{E(n)}</h3><p>{E(d)}</p></div>
+  <div class="orow-price"><small>from</small><b>{E(pr.replace("from ", ""))}</b><span>{E(u)}</span></div>
+</a>""" for n, pr, u, d, slug in OTHER_PRICES)
+    faqs = "".join(f"<details{' open' if i == 0 else ''}><summary>{E(q)}</summary><p>{E(a)}</p></details>"
+                   for i, (q, a) in enumerate(PRICING_FAQS))
+
+    offers = []
+    for pl in WEBSITE_PLANS:
+        offers.append({"@type": "Offer", "name": f"{pl['name']} website", "price": pl["price"].replace("$", "").replace(",", ""), "priceCurrency": "USD"})
+    schema = [
+        {"@context": "https://schema.org", "@type": "Service", "name": "Website development", "url": url,
+         "provider": {"@type": "Organization", "name": "Windfall", "url": SITE + "/"},
+         "offers": offers},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in PRICING_FAQS]},
+    ]
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in schema)
+
+    return f"""{head(title, desc, url, p, ld)}
+<body>
+
+{header(p)}
+
+<main id="top">
+
+<section class="sp-hero center" style="padding-bottom:40px">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h1 style="margin:0 auto;max-width:900px">Honest prices. <em>No surprises.</em></h1>
+    <p class="lede" style="margin:28px auto 0">Clear starting prices for every service. After a free call you get a fixed quote in writing, so you know exactly what you'll pay before we start.</p>
+  </div>
+</section>
+
+<section style="padding-top:24px" id="websites">
+  <div class="wrap">
+    <div class="price-head reveal"><p class="eyebrow">Websites</p><h2>One-time website <em>packages.</em></h2></div>
+    <div class="plans">{plans}</div>
+    <p class="price-note reveal">All prices in US dollars, excluding taxes. Domain and hosting are bought in your name and billed at cost.</p>
+  </div>
+</section>
+
+<div class="wrap reveal">
+  <div class="panel">
+    <p class="eyebrow">Monthly plans</p>
+    <h2 style="max-width:760px;margin-bottom:48px">Keep growing <em>every month.</em></h2>
+    <div class="gplans">{growth}</div>
+    <p class="price-note" style="color:var(--on-dark-70)">No long contracts. Cancel any time with 30 days' notice.</p>
+  </div>
+</div>
+
+<section id="other">
+  <div class="wrap">
+    <div class="price-head reveal"><p class="eyebrow">Automation, apps & more</p><h2>Everything <em>else.</em></h2></div>
+    <div class="orows">{others}</div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Pricing, <em>explained.</em></h2>
+    </div>
+    <div class="reveal">{faqs}</div>
+  </div>
+</section>
+
+<div class="wrap reveal">
+  <div class="panel audit">
+    <p class="eyebrow">Not sure what you need?</p>
+    <h2>Start with a free audit, and we'll <em style="color:var(--lavender)">recommend a plan.</em></h2>
+    <p>We'll look at where you are today and suggest the smallest package that gets you results. No pressure, no obligation.</p>
+    <div class="btn-row">
+      <a href="#contact" class="btn btn-primary">Get my free audit</a>
+      <a href="#" class="btn btn-ghost js-wa">Ask on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+{contact_section("Get your <em>fixed quote.</em>", "Tell us what you need and we'll send a clear, fixed price within one working day.")}
+
+</main>
+
+{footer(p, False)}
+
+<script src="{p}js/site.js"></script>
+</body>
+</html>
+"""
+
+
 def sitemap():
-    urls = [SITE + "/"] + [f"{SITE}/services/{s['slug']}" for s in SERVICES]
+    urls = [SITE + "/", SITE + "/pricing"] + [f"{SITE}/services/{s['slug']}" for s in SERVICES]
     body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -676,6 +847,7 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for s in SERVICES:
         (OUT / f"{s['slug']}.html").write_text(service_page(s), encoding="utf-8", newline="\n")
+    (ROOT / "pricing.html").write_text(pricing_page(), encoding="utf-8", newline="\n")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8", newline="\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8", newline="\n")
-    print(f"Built {len(SERVICES)} service pages, sitemap.xml and robots.txt")
+    print(f"Built {len(SERVICES)} service pages, pricing.html, sitemap.xml and robots.txt")
