@@ -479,7 +479,7 @@ def footer(prefix, in_services):
         <p style="color:var(--ink-70);margin-top:16px;max-width:340px;font-size:16px">Websites, SEO and automation for businesses that want more customers, not more busywork.</p>
       </div>
       <div><h4>Services</h4><ul>{links}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="{prefix}about">About</a></li><li><a href="{prefix}pricing">Pricing</a></li><li><a href="{prefix}#work">Work</a></li><li><a href="{prefix}#process">Process</a></li><li><a href="{prefix}#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:harsh.dubey04011@gmail.com">Email us</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="{prefix}about">About</a></li><li><a href="{prefix}pricing">Pricing</a></li><li><a href="{prefix}#work">Work</a></li><li><a href="{prefix}#process">Process</a></li><li><a href="{prefix}#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:windfalldigital00@gmail.com">Email us</a></li></ul></div>
     </div>
     <div class="foot-big">Wind<em>fall.</em></div>
     <div class="foot-base"><span>© <span id="yr">2026</span> Windfall. All rights reserved.</span><span>Made with care.</span></div>
@@ -499,7 +499,7 @@ def contact_section(heading_html, lede):
       <p class="lede" style="margin-top:24px">{E(lede)}</p>
       <ul class="contact-ways">
         <li><a href="#" class="js-wa"><span>WhatsApp<small>+91 96674 45102 · fastest way to reach us</small></span><span aria-hidden="true">→</span></a></li>
-        <li><a href="mailto:harsh.dubey04011@gmail.com"><span>Email<small>harsh.dubey04011@gmail.com</small></span><span aria-hidden="true">→</span></a></li>
+        <li><a href="mailto:windfalldigital00@gmail.com"><span>Email<small>windfalldigital00@gmail.com</small></span><span aria-hidden="true">→</span></a></li>
       </ul>
     </div>
     <form class="reveal" id="leadForm" novalidate>
@@ -547,7 +547,7 @@ def service_page(s):
         {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "serviceType": s["eyebrow"],
          "description": s["desc"], "url": url,
          "provider": {"@type": "Organization", "name": "Windfall", "url": SITE + "/",
-                      "telephone": "+91-9667445102", "email": "harsh.dubey04011@gmail.com"},
+                      "telephone": "+91-9667445102", "email": "windfalldigital00@gmail.com"},
          "areaServed": "IN"},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faqs"]]},
@@ -877,7 +877,7 @@ def about_page():
 
     schema = {"@context": "https://schema.org", "@type": "AboutPage", "url": url, "name": title,
               "mainEntity": {"@type": "Organization", "name": "Windfall", "url": SITE + "/",
-                             "email": "harsh.dubey04011@gmail.com", "telephone": "+91 96674 45102",
+                             "email": "windfalldigital00@gmail.com", "telephone": "+91 96674 45102",
                              "address": {"@type": "PostalAddress", "streetAddress": "Dwarka Sector 7",
                                          "addressLocality": "New Delhi", "addressCountry": "IN"},
                              "founder": {"@type": "Person", "name": TEAM[0][1], "jobTitle": "Founder"}}}

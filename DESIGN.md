@@ -42,4 +42,4 @@ From researching agency sites: lead with the outcome the owner wants (customers,
 
 Hero: **"Websites that work while you *sleep*."** — one team for the store, the SEO, and the automations that turn visitors into customers.
 
-Contact: WhatsApp +91 96674 45102, harsh.dubey04011@gmail.com (set in index.html → WHATSAPP_NUMBER and the Email link).
+Contact: WhatsApp +91 96674 45102, windfalldigital00@gmail.com (set in index.html → WHATSAPP_NUMBER and the Email link).
