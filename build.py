@@ -457,6 +457,7 @@ def header(prefix, active=""):
       <li><a href="{prefix}#services"{cur("services")}>Services</a></li>
       <li><a href="{prefix}#work">Work</a></li>
       <li><a href="{prefix}pricing"{cur("pricing")}>Pricing</a></li>
+      <li><a href="{prefix}about"{cur("about")}>About</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <a href="#contact" class="btn btn-primary">Get a free audit</a>
@@ -478,7 +479,7 @@ def footer(prefix, in_services):
         <p style="color:var(--ink-70);margin-top:16px;max-width:340px;font-size:16px">Websites, SEO and automation for businesses that want more customers, not more busywork.</p>
       </div>
       <div><h4>Services</h4><ul>{links}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="{prefix}pricing">Pricing</a></li><li><a href="{prefix}#work">Work</a></li><li><a href="{prefix}#process">Process</a></li><li><a href="{prefix}#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:harsh.dubey04011@gmail.com">Email us</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="{prefix}about">About</a></li><li><a href="{prefix}pricing">Pricing</a></li><li><a href="{prefix}#work">Work</a></li><li><a href="{prefix}#process">Process</a></li><li><a href="{prefix}#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:harsh.dubey04011@gmail.com">Email us</a></li></ul></div>
     </div>
     <div class="foot-big">Wind<em>fall.</em></div>
     <div class="foot-base"><span>© <span id="yr">2026</span> Windfall. All rights reserved.</span><span>Made with care.</span></div>
@@ -839,8 +840,144 @@ def pricing_page():
 """
 
 
+TEAM = [
+    # (photo, name, role, profile)
+    ("harsh-720.webp", "Harsh Dubey", "Founder",
+     "Started Windfall and leads every project from the first call to launch. Writes your quote and makes sure what we build actually brings in customers."),
+    ("pratiksha-720.webp", "Pratiksha Pandey", "Client Relations Associate",
+     "Your day-to-day contact once we start working together. Answers your questions, sets up calls, shares progress updates and makes sure nothing you ask for slips through."),
+    ("dev-720.webp", "Harsh Srivastava", "Lead Developer",
+     "Builds and maintains what we ship: websites, online stores, apps, AI chatbots and WhatsApp automations, and keeps them fast, secure and up to date."),
+]
+
+VALUES = [
+    ("Fixed quotes", "You get a clear price in writing before we start. No hourly meters, no surprise invoices."),
+    ("Plain English", "No jargon. You'll always know what we're doing, why we're doing it, and what it changed."),
+    ("You own everything", "Your domain, hosting, website and accounts are set up in your name. Nothing is held hostage."),
+    ("No lock-in", "Monthly plans have no long contracts. Stay because it's working, not because you're stuck."),
+]
+
+OFFICE = "Dwarka Sector 7, New Delhi, India"
+
+
+def about_page():
+    url = f"{SITE}/about"
+    p = "./"
+    title = "About Windfall | The Team Behind Your Website, SEO & Automation"
+    desc = "Meet the team at Windfall, a digital agency in Dwarka, New Delhi. We build websites, online stores, SEO, AI chatbots and WhatsApp automation for growing businesses."
+
+    team = "".join(f"""<article class="member reveal">
+  <div class="member-photo"><img src="{p}assets/team/{ph}" alt="{E(n)}, {E(r)} at Windfall" width="720" height="900" loading="lazy"></div>
+  <p class="member-role">{E(r)}</p>
+  <h3>{E(n)}</h3>
+  <p>{E(bio)}</p>
+</article>""" for ph, n, r, bio in TEAM)
+    values = "".join(f'<div class="inc reveal"><h3>{E(h)}</h3><p>{E(t)}</p></div>' for h, t in VALUES)
+    maps = "https://www.google.com/maps/search/?api=1&query=" + OFFICE.replace(" ", "+").replace(",", "%2C")
+
+    schema = {"@context": "https://schema.org", "@type": "AboutPage", "url": url, "name": title,
+              "mainEntity": {"@type": "Organization", "name": "Windfall", "url": SITE + "/",
+                             "email": "harsh.dubey04011@gmail.com", "telephone": "+91 96674 45102",
+                             "address": {"@type": "PostalAddress", "streetAddress": "Dwarka Sector 7",
+                                         "addressLocality": "New Delhi", "addressCountry": "IN"},
+                             "founder": {"@type": "Person", "name": TEAM[0][1], "jobTitle": "Founder"}}}
+    ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
+
+    return f"""{head(title, desc, url, p, ld)}
+<body>
+
+{header(p, "about")}
+
+<main id="top">
+
+<section class="sp-hero center" style="padding-bottom:40px">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h1 style="margin:0 auto;max-width:960px">Small team. Real people. <em>Real work.</em></h1>
+    <p class="lede" style="margin:28px auto 0">Windfall is a digital agency in New Delhi. We build websites, online stores and automations for businesses that want more customers, and we stay around after launch to keep them working.</p>
+  </div>
+</section>
+
+<section style="padding-top:24px" id="team">
+  <div class="wrap">
+    <div class="price-head reveal"><p class="eyebrow">The team</p><h2>The people you'll <em>work with.</em></h2></div>
+    <div class="team-grid">{team}</div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="story">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Why Windfall</p>
+      <h2>One team instead of <em>five vendors.</em></h2>
+    </div>
+    <div class="reveal story">
+      <p>Most businesses end up juggling a web designer, an SEO freelancer, someone for ads and someone else for WhatsApp. Nobody owns the result, and the owner is left connecting the dots.</p>
+      <p>We started Windfall to be the one team that handles all of it: the website, the search rankings, the chatbot and the follow-ups, built to work together and judged by one thing, whether it brings you customers.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="values">
+  <div class="wrap">
+    <div class="reveal" style="max-width:720px"><p class="eyebrow">What we believe</p><h2>How we treat <em>every client.</em></h2></div>
+    <div class="inc-grid values-grid">{values}</div>
+  </div>
+</section>
+
+<div class="wrap reveal" id="process">
+  <div class="panel">
+    <p class="eyebrow">How we work</p>
+    <h2 style="max-width:760px">Simple steps. <em>No surprises.</em></h2>
+    <div class="steps">
+      <div class="step"><span class="num">01</span><h3>Free audit</h3><p>We review your site, SEO and lead flow and send a clear list of what's holding you back.</p></div>
+      <div class="step"><span class="num">02</span><h3>Plan &amp; quote</h3><p>A fixed scope, timeline and price. You'll know exactly what you're paying for.</p></div>
+      <div class="step"><span class="num">03</span><h3>Design &amp; build</h3><p>You see progress every week and approve each stage before we move on.</p></div>
+      <div class="step"><span class="num">04</span><h3>Launch &amp; grow</h3><p>We go live, track results, and keep improving with SEO, automation and support.</p></div>
+    </div>
+  </div>
+</div>
+
+<section id="office">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Our office</p>
+      <h2>Based in <em>Dwarka,</em> New Delhi.</h2>
+    </div>
+    <div class="reveal office-card">
+      <p class="member-role">Address</p>
+      <p class="office-addr">Dwarka Sector 7<br>New Delhi, India</p>
+      <div class="btn-row"><a class="btn btn-ghost" href="{maps}" target="_blank" rel="noopener">Open in Google Maps</a><a href="#" class="btn btn-primary js-wa">Message us first</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap reveal">
+  <div class="panel audit">
+    <p class="eyebrow">Let's talk</p>
+    <h2>Tell us about your business, and we'll <em style="color:var(--lavender)">show you what to fix first.</em></h2>
+    <p>Start with a free audit of your website, search presence and lead flow. No pressure, no obligation.</p>
+    <div class="btn-row">
+      <a href="#contact" class="btn btn-primary">Get my free audit</a>
+      <a href="#" class="btn btn-ghost js-wa">Ask on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+{contact_section("Say <em>hello.</em>", "Tell us what you're working on. You'll hear back from a real person on our team within one working day.")}
+
+</main>
+
+{footer(p, False)}
+
+<script src="{p}js/site.js"></script>
+</body>
+</html>
+"""
+
+
 def sitemap():
-    urls = [SITE + "/", SITE + "/pricing"] + [f"{SITE}/services/{s['slug']}" for s in SERVICES]
+    urls = [SITE + "/", SITE + "/about", SITE + "/pricing"] + [f"{SITE}/services/{s['slug']}" for s in SERVICES]
     body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -850,6 +987,7 @@ if __name__ == "__main__":
     for s in SERVICES:
         (OUT / f"{s['slug']}.html").write_text(service_page(s), encoding="utf-8", newline="\n")
     (ROOT / "pricing.html").write_text(pricing_page(), encoding="utf-8", newline="\n")
+    (ROOT / "about.html").write_text(about_page(), encoding="utf-8", newline="\n")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8", newline="\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8", newline="\n")
-    print(f"Built {len(SERVICES)} service pages, pricing.html, sitemap.xml and robots.txt")
+    print(f"Built {len(SERVICES)} service pages, pricing.html, about.html, sitemap.xml and robots.txt")
