@@ -7,6 +7,8 @@ import html
 import json
 from pathlib import Path
 
+from sketches import sketch
+
 SITE = "https://windfall-ctrl.github.io"
 ROOT = Path(__file__).parent
 OUT = ROOT / "services"
@@ -571,7 +573,9 @@ def service_page(s):
         f'<a href="{r}">{E(BY_SLUG[r]["name"])}<span aria-hidden="true">→</span></a>' for r in s["related"])
     ot, od = s["outcome"]
 
-    return f"""{head(s["title"], s["desc"], url, p, ld)}
+    caveat = '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">\n'
+
+    return f"""{head(s["title"], s["desc"], url, p, caveat + ld)}
 <body data-service="{E(s["short"])}" data-option="{E(s["option"])}">
 
 {header(p, "services")}
@@ -581,6 +585,8 @@ def service_page(s):
 <section class="sp-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}">Home</a><span>/</span><a href="{p}#services">Services</a><span>/</span><span aria-current="page">{E(s["name"])}</span></nav>
+    <div class="sp-hero-grid">
+    <div>
     <div class="sp-icon"><svg viewBox="0 0 24 24">{ICONS[s["icon"]]}</svg></div>
     <p class="eyebrow">{E(s["eyebrow"])}</p>
     <h1>{s["h1"]}</h1>
@@ -590,6 +596,9 @@ def service_page(s):
       <a href="#" class="btn btn-ghost js-wa">Chat on WhatsApp</a>
     </div>
     <div class="sp-hero-meta">{tags}</div>
+    </div>
+    <div class="sp-hero-art">{sketch(s["slug"])}</div>
+    </div>
   </div>
 </section>
 

@@ -212,6 +212,11 @@ footer{padding:72px 0 40px;border-top:1px solid var(--line)}
 .sp-hero h1{max-width:900px}
 .sp-hero .lede{margin:28px 0 36px;max-width:640px}
 .sp-hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.sp-hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:center}
+.sp-hero-art{display:flex;justify-content:center}
+.sp-sketch{width:100%;max-width:460px;height:auto}
+.sp-sketch-notes{font-family:'Caveat',cursive;font-size:21px}
+@media (max-width:980px){.sp-hero-grid{grid-template-columns:1fr;gap:32px}.sp-hero-art{justify-content:flex-start}.sp-sketch{max-width:400px}}
 .sp-icon{width:64px;height:64px;border-radius:18px;background:var(--lavender);display:grid;place-items:center;margin-bottom:28px}
 .sp-icon svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .inc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
