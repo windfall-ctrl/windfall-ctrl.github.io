@@ -383,3 +383,4 @@ a.svc{color:inherit}
 .plan-price small,.orow-price small{font-size:14px;font-weight:600;color:var(--ink-50);margin-right:2px}
 .gplan .plan-price small{color:var(--on-dark-70)}
 .orow-price small{display:block}
+.nav-links a.is-active{background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--line)}
