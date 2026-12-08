@@ -33,6 +33,7 @@ ICONS = {
     "funnel": '<path d="M3 4h18l-7 8.5V19l-4 2v-8.5L3 4z"/>',
     "phone": '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
     "pen": '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/>',
+    "wp": '<circle cx="12" cy="12" r="9"/><path d="M6.5 8.5l3 8 2.5-6 2.5 6 3-8"/>',
     "wrench": '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/>',
 }
 
@@ -77,6 +78,59 @@ SERVICES = [
             ("How long does a store take?", "Most stores launch in 2–4 weeks depending on the number of products and custom features."),
         ],
         "related": ["seo", "whatsapp-automation", "website-maintenance"],
+    },
+    {
+        "slug": "wordpress-website-design",
+        "name": "WordPress websites",
+        "short": "WordPress design",
+        "option": "WordPress website",
+        "icon": "wp",
+        "title": "WordPress Website Design | Fast Sites You Can Edit Yourself | Windfall",
+        "desc": "Custom WordPress websites that load fast, rank on Google and are easy to edit yourself. Light builds, few plugins, copy and SEO included, plus training at handover.",
+        "eyebrow": "WordPress website design",
+        "h1": "A WordPress site you can <em>run yourself.</em>",
+        "lede": "We design and build clean, fast WordPress websites with only the plugins you need, SEO set up before launch and a dashboard simple enough that you can change text, photos and prices without calling a developer.",
+        "tags": ["Custom design", "Light build", "Easy editing", "SEO ready", "Migrations"],
+        "included": [
+            ("Designed for your brand", "A layout made for your business, not a stock theme you'll spot on three competitor sites."),
+            ("Light, stable build", "Clean code and only the plugins that earn their place, so updates don't break the site."),
+            ("Fast on every phone", "Designed for mobile first, with compressed images and caching so pages open quickly."),
+            ("SEO set up at launch", "Titles, headings, meta descriptions, schema and a sitemap configured, not just a plugin installed."),
+            ("Copy that sells", "We write or polish every page so visitors understand what you do and how to reach you."),
+            ("Training at handover", "A short walkthrough, plus a simple guide, so you can update pages and posts on your own."),
+        ],
+        "for_who": [
+            "Businesses that want to edit their own website",
+            "Owners stuck with a slow or confusing WordPress site",
+            "Clinics, consultants, schools and local services",
+            "Anyone moving from Wix, Blogger or an old custom site",
+        ],
+        "outcome": ("A site you're in charge of", "Your website loads fast, shows up on Google and stays stable through updates. When something needs changing, you can do it in minutes, and we're a message away if you'd rather not."),
+        "steps": [
+            ("Plan", "We learn your business and customers, then agree the pages, content and features."),
+            ("Design", "You see and approve the key page designs before any building starts."),
+            ("Build & write", "We build the site on WordPress, add your content and set up SEO and speed."),
+            ("Launch & train", "We test on phones and browsers, go live and show you how to manage it."),
+        ],
+        "faqs": [
+            ("Is WordPress right for my business?", "For most service businesses, blogs and small stores, yes. You own the site, you can edit it yourself and it's strong for SEO. If something else suits you better, such as Shopify for a big catalogue, we'll say so."),
+            ("Will I be able to update it myself?", "Yes. We keep the dashboard simple and train you at handover, so changing text, photos, prices or blog posts takes minutes."),
+            ("How long does a WordPress site take?", "Most sites go live in 2–3 weeks, depending on the number of pages and how quickly content is ready."),
+            ("Will my site be fast?", "Yes. We avoid heavy page builders and extra plugins, compress images and set up caching, then test speed before launch."),
+            ("Can you move my current site to WordPress?", "Yes. We move your pages, posts and images and set up redirects so you keep your Google rankings."),
+            ("Who looks after it after launch?", "You can manage it yourself, or add our website maintenance plan for updates, backups and security every month."),
+        ],
+        "problems": [
+            "The site is slow and scores red on every speed test.",
+            "There are so many plugins that every update breaks something.",
+            "I was told I could edit it myself, but the dashboard makes no sense.",
+            "Our theme looks exactly like three of our competitors' sites.",
+        ],
+        "paths": [
+            ("Your first WordPress site", "We handle domain, hosting, design, copy and SEO, then hand over a site you understand and can update.", "Plan my new site"),
+            ("Fixing a WordPress site that isn't working", "Slow, hard to edit or not bringing in enquiries? We review it, then speed it up or rebuild it properly.", "Get a free site review"),
+        ],
+        "related": ["website-maintenance", "seo", "content-writing"],
     },
     {
         "slug": "seo",
@@ -444,15 +498,31 @@ SERVICES = [
             ("What platforms do you support?", "WordPress, WooCommerce, Shopify and most custom-built sites."),
             ("What if my site gets hacked?", "We clean it, restore it from backup and harden security so it doesn't happen again."),
             ("How quickly do you respond to changes?", "Small changes are usually done within one working day."),
+            ("Do content changes cost extra?", "Small edits like text, photos, prices or a new team member are included in your monthly plan. Bigger jobs, such as new pages or features, get a fixed quote first."),
+            ("What happens if my site goes down?", "Our monitoring alerts us straight away. We find the cause, bring the site back, often from a backup, and tell you what happened."),
+            ("How are my backups kept?", "Backups run automatically and are stored away from your hosting server. We test that they can actually be restored, so a backup is there when you need it."),
+            ("Will maintenance help my Google rankings?", "Indirectly, yes. A fast, secure site with no broken pages is easier for Google to trust. For active ranking work, pair it with our SEO service."),
+            ("Is there a long contract?", "No. Plans run month to month, and you can stop with 30 days' notice."),
         ],
-        "related": ["ecommerce-website-development", "seo", "ui-design"],
+        "problems": [
+            "My site was down all weekend and I only found out from a customer.",
+            "Nobody has updated the plugins in a year, and now I'm scared to touch anything.",
+            "The homepage still shows last year's prices.",
+            "The site got slow and I don't know why or who to ask.",
+            "Our old developer stopped replying, and only they had the login.",
+        ],
+        "paths": [
+            ("Your site has been left alone for a while", "We start with a health check, fix what's broken or out of date, and then look after it every month from a clean starting point.", "Book a free health check"),
+            ("Your site is new or in good shape", "We set up backups, monitoring and an update schedule straight away, so it stays that way.", "Start monthly care"),
+        ],
+        "related": ["wordpress-website-design", "ecommerce-website-development", "seo"],
     },
 ]
 
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 E = html.escape
 
-FORM_OPTIONS = ["Free website audit", "E-commerce website", "SEO / Local SEO", "UI design", "AI chatbot",
+FORM_OPTIONS = ["Free website audit", "E-commerce website", "WordPress website", "SEO / Local SEO", "UI design", "AI chatbot",
                 "WhatsApp automation", "Lead generation", "App development", "Content writing",
                 "Website maintenance", "Something else"]
 
@@ -467,6 +537,7 @@ def header(prefix, active=""):
     <ul class="nav-links">
       <li><a href="{prefix}">Home</a></li>
       <li><a href="{prefix}#services"{cur("services")}>Services</a></li>
+      <li><a href="{prefix}industries"{cur("industries")}>Industries</a></li>
       <li><a href="{prefix}#work">Work</a></li>
       <li><a href="{prefix}pricing"{cur("pricing")}>Pricing</a></li>
       <li><a href="{prefix}about"{cur("about")}>About</a></li>
@@ -491,7 +562,7 @@ def footer(prefix, in_services):
         <p style="color:var(--ink-70);margin-top:16px;max-width:340px;font-size:16px">Websites, SEO and automation for businesses that want more customers, not more busywork.</p>
       </div>
       <div><h4>Services</h4><ul>{links}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="{prefix}about">About</a></li><li><a href="{prefix}pricing">Pricing</a></li><li><a href="{prefix}#work">Work</a></li><li><a href="{prefix}#process">Process</a></li><li><a href="{prefix}#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:windfalldigital00@gmail.com">Email us</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="{prefix}about">About</a></li><li><a href="{prefix}industries">Industries</a></li><li><a href="{prefix}pricing">Pricing</a></li><li><a href="{prefix}#work">Work</a></li><li><a href="{prefix}#process">Process</a></li><li><a href="{prefix}#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:windfalldigital00@gmail.com">Email us</a></li><li><a href="{prefix}privacy">Privacy</a></li></ul></div>
     </div>
     <div class="foot-big">Wind<em>fall.</em></div>
     <div class="foot-base"><span>© <span id="yr">2026</span> Windfall. All rights reserved.</span><span>Made with care.</span></div>
@@ -582,6 +653,33 @@ def service_page(s):
     related = "".join(
         f'<a href="{r}">{E(BY_SLUG[r]["name"])}<span aria-hidden="true">→</span></a>' for r in s["related"])
     ot, od = s["outcome"]
+    problems = ""
+    if s.get("problems"):
+        pl = "".join(f"<li>{E(x)}</li>" for x in s["problems"])
+        problems = f"""
+<section style="padding-top:0">
+  <div class="wrap pain-grid">
+    <div class="reveal">
+      <p class="eyebrow">Sound familiar?</p>
+      <h2>Problems we <em>fix</em> every week.</h2>
+    </div>
+    <ul class="pain-list reveal">{pl}</ul>
+  </div>
+</section>
+"""
+    paths = ""
+    if s.get("paths"):
+        cards = "".join(
+            f'<div class="path reveal"><h3>{E(h)}</h3><p>{E(t)}</p><a href="#contact" class="btn btn-ghost">{E(b)}</a></div>'
+            for h, t, b in s["paths"])
+        paths = f"""
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal" style="max-width:760px"><p class="eyebrow">Where you're starting from</p><h2>Start from <em>where you are.</em></h2></div>
+    <div class="paths">{cards}</div>
+  </div>
+</section>
+"""
 
     caveat = '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">\n'
 
@@ -621,7 +719,7 @@ def service_page(s):
     <div class="inc-grid">{inc}</div>
   </div>
 </section>
-
+{problems}
 <section style="padding-top:0">
   <div class="wrap split">
     <div class="reveal">
@@ -645,7 +743,7 @@ def service_page(s):
     <div class="steps">{steps}</div>
   </div>
 </div>
-
+{paths}
 <section id="faq">
   <div class="wrap faq-grid">
     <div class="reveal">
@@ -681,6 +779,155 @@ def service_page(s):
 </main>
 
 {footer(p, True)}
+
+<script src="{p}js/site.js?v={JS_V}"></script>
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------- industries
+# (anchor, name, who, what we build, related service slugs)
+INDUSTRIES = [
+    ("retail", "D2C & retail", "Clothing, beauty, food and lifestyle brands selling online and in store.",
+     ["An online store that's quick to browse and easy to pay on", "WhatsApp order updates and cart reminders", "Product SEO so shoppers find you on Google"],
+     ["ecommerce-website-development", "whatsapp-automation", "seo"]),
+    ("health", "Clinics & health", "Dental, skin, physio, diagnostic and wellness clinics.",
+     ["A calm, trustworthy site with online booking", "Local SEO and a Google Business Profile that ranks nearby", "WhatsApp reminders that cut no-shows"],
+     ["local-seo", "ai-chatbots", "whatsapp-automation"]),
+    ("education", "Education", "Schools, coaching institutes, colleges and online course creators.",
+     ["Course and admission pages parents can follow", "Enquiry forms that go straight to your team", "A chatbot that answers fee and timing questions"],
+     ["wordpress-website-design", "ai-chatbots", "lead-generation"]),
+    ("local-services", "Local services", "Plumbers, electricians, salons, repair shops, cleaners and other trades.",
+     ["A simple site built to make the phone ring", "Top spots on Google Maps for 'near me' searches", "A steady flow of reviews from happy customers"],
+     ["local-seo", "wordpress-website-design", "lead-generation"]),
+    ("real-estate", "Real estate", "Agents, brokers and property developers.",
+     ["Property listings with photos, maps and floor plans", "Enquiry and site-visit booking forms", "Instant WhatsApp replies so no buyer waits"],
+     ["wordpress-website-design", "lead-generation", "whatsapp-automation"]),
+    ("professional", "Professional services", "Lawyers, CAs, consultants, coaches and architects.",
+     ["A credible site that shows your expertise clearly", "Service pages written to rank for what clients search", "Easy consultation booking"],
+     ["wordpress-website-design", "seo", "content-writing"]),
+    ("financial", "Financial services", "Financial advisers, accountants, insurance agents and loan consultants.",
+     ["A trust-first website with clear credentials", "Local SEO so nearby clients find you first", "Lead forms and follow-ups that don't let enquiries go cold"],
+     ["wordpress-website-design", "local-seo", "lead-generation"]),
+    ("logistics", "Logistics & cargo", "Freight forwarders, courier companies, transporters and warehouses.",
+     ["A clear site showing your routes, services and coverage", "Quote-request forms that collect the right details", "SEO for the routes and services shippers search for"],
+     ["wordpress-website-design", "seo", "lead-generation"]),
+]
+
+
+def industries_page():
+    url = f"{SITE}/industries"
+    p = "./"
+    title = "Industries We Work With | Websites, SEO & Automation by Sector | Windfall"
+    desc = "Websites, SEO and WhatsApp automation for retail, clinics, education, local services, real estate, professional and financial services, and logistics."
+    cards = "".join(f"""<article class="indp reveal" id="{a}">
+  <h3>{E(n)}</h3>
+  <p class="indp-who">{E(who)}</p>
+  <ul class="ticks">{"".join(f"<li>{E(x)}</li>" for x in what)}</ul>
+  <div class="indp-links">{"".join(f'<a href="services/{r}">{E(BY_SLUG[r]["name"])}</a>' for r in rel)}</div>
+</article>""" for a, n, who, what, rel in INDUSTRIES)
+    schema = {"@context": "https://schema.org", "@type": "CollectionPage", "url": url, "name": title, "description": desc}
+    ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
+    return f"""{head(title, desc, url, p, ld)}
+<body>
+
+{header(p, "industries")}
+
+<main id="top">
+
+<section class="sp-hero center" style="padding-bottom:40px">
+  <div class="wrap">
+    <p class="eyebrow">Industries</p>
+    <h1 style="margin:0 auto;max-width:960px">Built around how <em>your</em> customers buy.</h1>
+    <p class="lede" style="margin:28px auto 0">A clinic, a law firm and a freight company all need different things from a website. We start with how your customers search, compare and decide, then build around that.</p>
+  </div>
+</section>
+
+<section style="padding-top:24px">
+  <div class="wrap">
+    <div class="indp-grid">{cards}</div>
+    <p class="indp-more reveal">Don't see your industry? <a href="#" class="js-wa">Ask us on WhatsApp</a>. We'll tell you honestly whether we're a good fit.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal" style="max-width:720px"><p class="eyebrow">Why it matters</p><h2>Generic sites get <em>generic results.</em></h2></div>
+    <div class="why-grid">
+      <div class="why reveal"><h3>Your customers' language</h3><p>We write and structure pages around the words your buyers actually search for and the questions they ask before they call.</p></div>
+      <div class="why reveal"><h3>The right trust signals</h3><p>Credentials for advisers, before-and-after for clinics, coverage maps for logistics. Each industry needs different proof up front.</p></div>
+      <div class="why reveal"><h3>One team for all of it</h3><p>Website, SEO, chatbots and WhatsApp follow-ups built by the same people, so they work together.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap reveal">
+  <div class="panel audit">
+    <p class="eyebrow">Free website audit</p>
+    <h2>Tell us your industry. We'll show you <em style="color:var(--lavender)">what to fix first.</em></h2>
+    <p>We'll look at your website, Google presence and how enquiries reach you, then send a clear list of next steps.</p>
+    <div class="btn-row">
+      <a href="#contact" class="btn btn-primary">Get my free audit</a>
+      <a href="#" class="btn btn-ghost js-wa">Ask on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+{contact_section("Tell us about <em>your business.</em>", "Share your industry and what you need. We'll get back to you within one working day.")}
+
+</main>
+
+{footer(p, False)}
+
+<script src="{p}js/site.js?v={JS_V}"></script>
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------- privacy
+def privacy_page():
+    url = f"{SITE}/privacy"
+    p = "./"
+    title = "Privacy Policy | Windfall"
+    desc = "How Windfall handles the information you share with us through this website, WhatsApp and email."
+    sections = [
+        ("Who we are", "Windfall is a digital agency based in Dwarka, New Delhi, India. This policy explains what happens to information you share with us through windfall-ctrl.github.io."),
+        ("What we collect", "This website has no login and no database. When you fill in our contact form, it opens WhatsApp with your message ready to send; nothing is stored on this website. We only receive what you choose to send us on WhatsApp or by email, such as your name, business name, website and message."),
+        ("How we use it", "We use your details only to reply to you, prepare a quote or audit, and deliver work you ask for. We don't sell your information or share it with anyone for marketing."),
+        ("Cookies and tracking", "We don't use analytics or advertising cookies on this site. Our fonts load from Google Fonts, which means Google receives basic technical details such as your IP address when the page loads. If we add analytics later, we'll update this page first."),
+        ("Services we rely on", "Messages you send us go through WhatsApp (Meta) or Gmail (Google), and are handled under their own privacy policies. The site itself is hosted on GitHub Pages."),
+        ("How long we keep it", "We keep conversations and project details for as long as we're working together and for a reasonable time afterwards for records and support. Ask us any time and we'll delete what we hold, unless the law requires us to keep it."),
+        ("Your choices", "You can ask to see, correct or delete the information we have about you by emailing windfalldigital00@gmail.com or messaging us on WhatsApp."),
+        ("Changes", "If this policy changes, we'll update this page and the date below."),
+    ]
+    body = "".join(f"<h2>{E(h)}</h2><p>{E(t)}</p>" for h, t in sections)
+    return f"""{head(title, desc, url, p)}
+<body>
+
+{header(p)}
+
+<main id="top">
+
+<section class="sp-hero" style="padding-bottom:24px">
+  <div class="wrap">
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy <em>policy.</em></h1>
+    <p class="lede">Short and plain: what we collect, why, and what you can ask us to do with it.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap legal">
+    {body}
+    <p class="legal-date">Last updated: 8 December 2026</p>
+  </div>
+</section>
+
+</main>
+
+{footer(p, False)}
 
 <script src="{p}js/site.js?v={JS_V}"></script>
 </body>
@@ -996,7 +1243,7 @@ def about_page():
 
 
 def sitemap():
-    urls = [SITE + "/", SITE + "/about", SITE + "/pricing"] + [f"{SITE}/services/{s['slug']}" for s in SERVICES]
+    urls = [SITE + "/", SITE + "/about", SITE + "/industries", SITE + "/pricing", SITE + "/privacy"] + [f"{SITE}/services/{s['slug']}" for s in SERVICES]
     body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
@@ -1007,6 +1254,8 @@ if __name__ == "__main__":
         (OUT / f"{s['slug']}.html").write_text(service_page(s), encoding="utf-8", newline="\n")
     (ROOT / "pricing.html").write_text(pricing_page(), encoding="utf-8", newline="\n")
     (ROOT / "about.html").write_text(about_page(), encoding="utf-8", newline="\n")
+    (ROOT / "industries.html").write_text(industries_page(), encoding="utf-8", newline="\n")
+    (ROOT / "privacy.html").write_text(privacy_page(), encoding="utf-8", newline="\n")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8", newline="\n")
     # hand-edited homepage: only refresh the version tags
     home = ROOT / "index.html"
@@ -1015,4 +1264,4 @@ if __name__ == "__main__":
     page = re.sub(r'src="js/site\.js(\?v=\w+)?"', f'src="js/site.js?v={JS_V}"', page)
     home.write_bytes(page.encode("utf-8"))
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8", newline="\n")
-    print(f"Built {len(SERVICES)} service pages, pricing.html, about.html, sitemap.xml and robots.txt")
+    print(f"Built {len(SERVICES)} service pages, pricing.html, about.html, industries.html, privacy.html, sitemap.xml and robots.txt")

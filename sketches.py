@@ -65,6 +65,9 @@ I = {
     "code": f'<rect x="-30" y="-22" width="60" height="44" rx="6" fill="{CREAM}"/><path d="M-12 -8 l-10 8 l10 8 M12 -8 l10 8 l-10 8 M4 -12 l-8 24"/>',
     "phone_star": (f'<rect x="-16" y="-26" width="32" height="52" rx="6" fill="{CREAM}"/><path d="M-4 -20 h8"/>'
                    f'<path d="M0 -10 l3.5 7 l7.5 1 l-5.5 5 l1.5 7.5 l-7 -3.5 l-7 3.5 l1.5 -7.5 l-5.5 -5 l7.5 -1z" fill="{INK}" stroke-width="1.2"/>'),
+    "wp_logo": (f'<circle cx="0" cy="0" r="25" fill="{CREAM}"/><path d="M-16 -9 l7 19 l9 -17 l9 17 l7 -19"/>'),
+    "edit_screen": (f'<rect x="-28" y="-22" width="56" height="36" rx="4" fill="{CREAM}"/><path d="M-8 22 h16 M0 14 v8"/>'
+                    f'<path d="M-12 7 l15 -15 l5 5 l-15 15 h-5z" fill="{CREAM}" stroke-width="1.8"/><path d="M8 -4 h10 M10 2 h8"/>'),
     # writing
     "bulb": (f'<path d="M0 -26 c-12 0 -20 8 -20 18 c0 8 6 12 8 18 h24 c2 -6 8 -10 8 -18 c0 -10 -8 -18 -20 -18z" fill="{CREAM}"/>'
              '<path d="M-8 16 h16 M-6 22 h12"/><path d="M-26 -28 l5 5 M26 -28 l-5 5 M0 -34 v5"/>'),
@@ -86,6 +89,7 @@ SKETCHES = {
     "ai-chatbots": [("question", ["customer asks", "at 2 am"]), ("robot", ["bot answers", "& qualifies"]), ("calendar", ["appointment", "booked"])],
     "whatsapp-automation": [("chat", ["customer", "messages you"]), ("gear", ["instant reply", "& follow-up"]), ("receipt", ["order or", "booking done"])],
     "lead-generation": [("megaphone", ["ads reach the", "right people"]), ("funnel", ["leads get", "filtered"]), ("person", ["warm leads", "for your team"])],
+    "wordpress-website-design": [("wireframe", ["pages planned", "& designed"]), ("wp_logo", ["clean, fast", "WordPress"]), ("edit_screen", ["you edit it", "yourself"])],
     "app-development": [("notebook", ["your idea", "& plan"]), ("code", ["design", "& build"]), ("phone_star", ["live on", "the stores"])],
     "content-writing": [("bulb", ["topic", "research"]), ("doc_pen", ["written for", "your readers"]), ("trend", ["more visitors", "& enquiries"])],
     "website-maintenance": [("shield", ["backups", "& security"]), ("refresh", ["updates", "& fixes"]), ("pulse", ["site stays", "fast & live"])],

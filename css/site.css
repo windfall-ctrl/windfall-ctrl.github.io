@@ -95,10 +95,6 @@ em{font-style:italic}
 /* industries */
 .ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
 .ind{border-radius:var(--r-card);padding:28px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
-.ind:nth-child(1){background:var(--lavender)}
-.ind:nth-child(2){background:var(--sage)}
-.ind:nth-child(3){background:#FBE3C8}
-.ind:nth-child(4){background:var(--ink);color:var(--on-dark)}
 .ind h3{font-size:30px}
 .ind p{font-size:16px;opacity:.75}
 
@@ -412,3 +408,60 @@ a.svc{color:inherit}
 .office-addr{font-family:var(--serif);font-size:36px;line-height:1.15;letter-spacing:-.02em;margin:8px 0 28px}
 @media (max-width:1000px){.team-grid{grid-template-columns:1fr 1fr}.values-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:820px){.team-grid,.values-grid{grid-template-columns:1fr}.member-photo{max-width:420px}.office-card{padding:32px 24px}.office-addr{font-size:30px}}
+
+/* ---------- start paths (service pages) ---------- */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+.path{padding:36px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--paper-2);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.path:nth-child(2){background:var(--lavender);border-color:var(--lavender)}
+.path h3{font-size:28px}
+.path p{color:var(--ink-70);font-size:16px;margin-bottom:8px}
+.path .btn{margin-top:auto}
+
+/* ---------- industries page ---------- */
+.indp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.indp{padding:36px;border-radius:var(--r-card);background:var(--paper-2);border:1px solid var(--line);scroll-margin-top:110px}
+.indp:nth-child(4n+1){background:var(--lavender);border-color:var(--lavender)}
+.indp:nth-child(4n+4){background:var(--sage);border-color:var(--sage)}
+.indp:nth-child(4n+4) .ticks li::before{background-color:var(--paper)}
+.indp h3{font-size:32px;margin-bottom:8px}
+.indp-who{color:var(--ink-70);font-size:16px;margin-bottom:22px}
+.indp .ticks li{font-size:16px}
+.indp-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.indp-links a{font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--ink);transition:background .2s,color .2s}
+.indp-links a:hover{background:var(--ink);color:var(--paper)}
+.indp-more{margin-top:32px;text-align:center;color:var(--ink-70)}
+.indp-more a,.ind-more a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ind-more{margin-top:28px;text-align:center;color:var(--ink-70)}
+.ind:nth-child(4n+1){background:var(--lavender)}
+.ind:nth-child(4n+2){background:var(--sage)}
+.ind:nth-child(4n+3){background:#FBE3C8}
+.ind:nth-child(4n){background:var(--ink);color:var(--on-dark)}
+
+/* ---------- comparison table ---------- */
+.compare-wrap{margin-top:40px;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.compare{width:100%;border-collapse:collapse;font-size:16px}
+.compare th,.compare td{padding:18px 24px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.compare thead th{border-top:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-50);font-weight:600}
+.compare thead th:last-child{color:var(--ink)}
+.compare tbody th{font-weight:600;width:24%}
+.compare td{color:var(--ink-70)}
+.compare td:last-child{background:var(--lavender);color:var(--ink);font-weight:500}
+.compare thead th:last-child{background:var(--lavender)}
+
+/* audit checklist */
+.audit-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-12px auto 36px;max-width:640px;list-style:none}
+.audit-list li{padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,235,.3);font-size:15px;color:var(--on-dark)}
+
+/* ---------- legal ---------- */
+.legal{max-width:760px}
+.legal h2{font-size:30px;margin:44px 0 12px}
+.legal h2:first-child{margin-top:0}
+.legal p{color:var(--ink-70);font-size:18px}
+.legal-date{margin-top:44px;font-size:15px !important;color:var(--ink-50) !important}
+
+@media (max-width:820px){
+  .paths,.indp-grid{grid-template-columns:1fr}
+  .path,.indp{padding:28px}
+  .compare th,.compare td{padding:14px 14px;font-size:14px}
+  .compare tbody th{width:30%}
+}
