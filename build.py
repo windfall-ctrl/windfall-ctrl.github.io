@@ -3,8 +3,10 @@
 Run:  python build.py
 Edit the text in SERVICES, then run again. The homepage (index.html) is edited by hand.
 """
+import hashlib
 import html
 import json
+import re
 from pathlib import Path
 
 from sketches import sketch
@@ -12,6 +14,14 @@ from sketches import sketch
 SITE = "https://windfall-ctrl.github.io"
 ROOT = Path(__file__).parent
 OUT = ROOT / "services"
+
+
+def _ver(rel):
+    """Short content hash, added as ?v= so browsers fetch the new file after every change."""
+    return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
+
+
+CSS_V, JS_V = _ver("css/site.css"), _ver("js/site.js")
 
 ICONS = {
     "cart": '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',
@@ -538,7 +548,7 @@ def head(title, desc, url, prefix, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}css/site.css">
+<link rel="stylesheet" href="{prefix}css/site.css?v={CSS_V}">
 {extra}</head>"""
 
 
@@ -672,7 +682,7 @@ def service_page(s):
 
 {footer(p, True)}
 
-<script src="{p}js/site.js"></script>
+<script src="{p}js/site.js?v={JS_V}"></script>
 </body>
 </html>
 """
@@ -843,7 +853,7 @@ def pricing_page():
 
 {footer(p, False)}
 
-<script src="{p}js/site.js"></script>
+<script src="{p}js/site.js?v={JS_V}"></script>
 </body>
 </html>
 """
@@ -979,7 +989,7 @@ def about_page():
 
 {footer(p, False)}
 
-<script src="{p}js/site.js"></script>
+<script src="{p}js/site.js?v={JS_V}"></script>
 </body>
 </html>
 """
@@ -998,5 +1008,11 @@ if __name__ == "__main__":
     (ROOT / "pricing.html").write_text(pricing_page(), encoding="utf-8", newline="\n")
     (ROOT / "about.html").write_text(about_page(), encoding="utf-8", newline="\n")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8", newline="\n")
+    # hand-edited homepage: only refresh the version tags
+    home = ROOT / "index.html"
+    page = home.read_bytes().decode("utf-8")
+    page = re.sub(r'href="css/site\.css(\?v=\w+)?"', f'href="css/site.css?v={CSS_V}"', page)
+    page = re.sub(r'src="js/site\.js(\?v=\w+)?"', f'src="js/site.js?v={JS_V}"', page)
+    home.write_bytes(page.encode("utf-8"))
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8", newline="\n")
     print(f"Built {len(SERVICES)} service pages, pricing.html, about.html, sitemap.xml and robots.txt")
