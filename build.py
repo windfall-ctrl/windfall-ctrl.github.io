@@ -968,6 +968,7 @@ GROWTH_PLANS = [
 ]
 
 OTHER_PRICES = [
+    ("WordPress website", "from $125", "one-time", "Custom design, light build, SEO set up and training so you can edit it yourself.", "wordpress-website-design"),
     ("WhatsApp automation", "from $155", "setup", "Business API, auto-replies, order updates & broadcasts. Meta's per-message charges are extra.", "whatsapp-automation"),
     ("AI chatbot", "from $210", "setup", "Trained on your business, for website, WhatsApp & Instagram.", "ai-chatbots"),
     ("Lead generation", "from $105", "/month", "Landing page, ads management and follow-ups. Ad spend is paid directly to Google or Meta.", "lead-generation"),
