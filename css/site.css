@@ -40,7 +40,7 @@ em{font-style:italic}
 .nav{position:sticky;top:14px;z-index:50;padding:0 24px}
 .nav-inner{max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,235,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 20px}
 .logo{font-family:var(--serif);font-size:28px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
-.logo-mark{width:32px;height:32px;flex:none}
+.logo-mark{width:34px;height:34px;flex:none;border-radius:50%}
 .logo i{font-style:italic}
 .nav-links{display:flex;gap:4px;list-style:none}
 .nav-links a{font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;transition:background .2s}

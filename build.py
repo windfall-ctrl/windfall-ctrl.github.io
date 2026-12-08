@@ -451,7 +451,7 @@ def header(prefix, active=""):
     cur = lambda k: ' class="is-active" aria-current="page"' if active == k else ""
     return f"""<header class="nav" id="nav">
   <div class="nav-inner">
-    <a href="{prefix}" class="logo" aria-label="Windfall home"><img class="logo-mark" src="{prefix}assets/logo/mark.svg" alt="" width="32" height="32"><span>Wind<i>fall</i></span></a>
+    <a href="{prefix}" class="logo" aria-label="Windfall home"><img class="logo-mark" src="{prefix}assets/logo/mark-128.png" alt="" width="32" height="32"><span>Windfall</span></a>
     <ul class="nav-links">
       <li><a href="{prefix}">Home</a></li>
       <li><a href="{prefix}#services"{cur("services")}>Services</a></li>
@@ -474,7 +474,7 @@ def footer(prefix, in_services):
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="{prefix}" class="logo"><img class="logo-mark" src="{prefix}assets/logo/mark.svg" alt="" width="32" height="32"><span>Wind<i>fall</i></span></a>
+        <a href="{prefix}" class="logo"><img class="logo-mark" src="{prefix}assets/logo/mark-128.png" alt="" width="32" height="32"><span>Windfall</span></a>
         <p style="color:var(--ink-70);margin-top:16px;max-width:340px;font-size:16px">Websites, SEO and automation for businesses that want more customers, not more busywork.</p>
       </div>
       <div><h4>Services</h4><ul>{links}</ul></div>
@@ -530,7 +530,7 @@ def head(title, desc, url, prefix, extra=""):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/logo/og-image.png">
-<link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{prefix}assets/logo/mark-64.png" type="image/png">
 <link rel="apple-touch-icon" href="{prefix}assets/logo/mark-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

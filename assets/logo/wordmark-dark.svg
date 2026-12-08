@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="300" height="64"><title>Windfall</title>
-<style>@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&amp;display=swap');text{font-family:'EB Garamond',Georgia,serif;font-size:50px;font-weight:500;letter-spacing:-1.5px}</style>
-<rect width="64" height="64" rx="16" fill="#1A1A1A"/>
-<path d="M13 22H35a6 6 0 1 0-6-6" fill="none" stroke="#FFFFEB" stroke-width="4" stroke-linecap="round"/><path d="M13 33H44a6 6 0 1 1-6 6" fill="none" stroke="#FFFFEB" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="47" r="6" fill="#F0D7FF"/>
-<text x="80" y="47" fill="#1A1A1A">Wind<tspan font-style="italic" fill="#1A1A1A">fall</tspan></text></svg>
