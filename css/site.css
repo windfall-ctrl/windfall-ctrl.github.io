@@ -118,6 +118,13 @@ em{font-style:italic}
 
 /* faq */
 .faq-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:64px}
+.faq-side{position:sticky;top:120px;margin-top:40px;max-width:360px}
+.faq-sketch{width:100%;max-width:270px;margin-bottom:20px}
+.faq-ask{padding:28px;border-radius:var(--r-card);background:var(--lavender)}
+.faq-ask h3{font-size:28px;margin-bottom:8px}
+.faq-ask p{font-size:16px;color:var(--ink-70);margin-bottom:20px}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:#333}
 details{border-bottom:1px solid var(--line);padding:24px 0}
 details:first-child{border-top:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;font-size:20px;font-weight:600}
